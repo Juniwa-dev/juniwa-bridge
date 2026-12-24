@@ -40,6 +40,20 @@ Compatible avec les assistants qui utilisent le protocole MCP.
 </details>
 
 <details>
+<summary><b>Comment brancher Claude, ChatGPT, Mistral, Cursor ou Antigravity ?</b></summary>
+<br>
+
+Donnez cette adresse à votre assistant, puis connectez-vous à votre compte JUNIWA :
+
+```
+https://mon.juniwa.fr/mcp
+```
+
+Le détail pour chaque assistant est dans le [guide de branchement](docs/connect.md) (français et English).
+
+</details>
+
+<details>
 <summary><b>Windows affiche « Éditeur inconnu », est-ce normal ?</b></summary>
 <br>
 
