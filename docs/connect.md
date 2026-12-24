@@ -36,7 +36,11 @@ Antigravity :
 
 ## Premier essai
 
-Demandez : « Liste les fichiers de mon dossier Projets », avec le nom d'un dossier que vous avez autorisé.
+Trois exemples, avec le nom d'un dossier que vous avez autorisé :
+
+1. « Liste les fichiers de mon dossier Projets. »
+2. « Cherche le mot facture dans mon dossier Projets et dis-moi quels fichiers le contiennent. »
+3. « Lis notes-reunion.txt et résume les décisions. »
 
 Si l'assistant répond que le PC est hors ligne, vérifiez que l'ordinateur est allumé et que Bridge est lancé. Besoin d'aide : [support@juniwa.fr](mailto:support@juniwa.fr).
 
@@ -66,6 +70,10 @@ A JUNIWA page then opens: sign in, check the assistant's name, and allow access.
 
 ## First try
 
-Ask: “List the files in my Projects folder”, using the name of a folder you allowed.
+Three examples, using the name of a folder you allowed:
+
+1. “List the files in my Projects folder.”
+2. “Search my Projects folder for the word invoice and tell me which files contain it.”
+3. “Read meeting-notes.txt and summarise the decisions.”
 
 With a free account, the assistant can read, list and search. It cannot change your files. If it says the PC is offline, check that the computer is on and Bridge is running. Help: [support@juniwa.fr](mailto:support@juniwa.fr) · [Privacy](https://mon.juniwa.fr/confidentialite) · [Terms](https://mon.juniwa.fr/cgv)
