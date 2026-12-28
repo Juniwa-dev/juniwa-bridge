@@ -1,3 +1,9 @@
+# JUNIWA Bridge Free pour Windows
+
+Bridge relie votre assistant IA à votre PC Windows. Avec Bridge Free, un assistant compatible avec le protocole MCP peut lire les fichiers des dossiers que vous avez autorisés.
+
+[Découvrir Bridge Free et les étapes de prise en main](https://www.juniwa.fr/bridge)
+
 <div align="center">
 
 [![JUNIWA Bridge : votre IA travaille avec vos fichiers, vous gardez la main. Bêta, Free disponible, Pro à venir.](images/hero.png)](https://juniwa.fr/bridge?lang=fr)
