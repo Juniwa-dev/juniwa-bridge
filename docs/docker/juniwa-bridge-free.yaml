@@ -1,0 +1,15 @@
+name: juniwa-bridge-free-community-0.1.0
+title: JUNIWA Bridge Free · Community Registry
+registry:
+  fr-juniwa-bridge-free:
+    name: fr-juniwa-bridge-free
+    title: JUNIWA Bridge Free
+    description: Read files in folders you approve on your Windows PC with an MCP-compatible AI assistant.
+    type: remote
+    remote:
+      url: https://mon.juniwa.fr/mcp
+      transport_type: streamable-http
+    metadata:
+      tags:
+        - community
+      registryUrl: https://registry.modelcontextprotocol.io/v0/servers/fr.juniwa%2Fbridge-free/versions/0.1.0
