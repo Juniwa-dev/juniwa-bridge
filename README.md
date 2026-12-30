@@ -6,6 +6,8 @@ Connect an MCP-compatible AI assistant to your Windows PC. With Bridge Free, you
 
 <a href="https://www.juniwa.fr/en/bridge"><strong>Explore Bridge Free</strong></a>
 
+**Windows download.** Get Bridge Free from [Mon JUNIWA](https://mon.juniwa.fr/espace-client/bridge) and compare the file’s SHA-256 with the value shown there. The current installer is unsigned. If Microsoft Defender SmartScreen blocks it, stop and [contact support](mailto:support@juniwa.fr).
+
 ## Présentation et aide en français
 
 <div align="center">
@@ -43,7 +45,7 @@ Compatible avec les assistants qui utilisent le protocole MCP.
 
 1. [Créez votre compte gratuit](https://mon.juniwa.fr/espace-client?lang=fr#inscription).
 2. Dans votre espace client, téléchargez Bridge pour Windows, ou pour Mac et Linux.
-3. Lancez l'installation, puis choisissez les dossiers que votre IA peut lire.
+3. Vérifiez le SHA-256 affiché dans Mon JUNIWA. Si SmartScreen bloque l’installeur, arrêtez-vous à l’alerte et [contactez l’assistance](mailto:support@juniwa.fr). Après une installation réussie, choisissez les dossiers que votre IA peut lire.
 4. Dans « Mes PC », obtenez un code d'appairage et saisissez-le dans Bridge.
 5. Branchez votre assistant IA et faites un premier essai sur un dossier sans données personnelles.
 
@@ -67,7 +69,7 @@ Le détail pour chaque assistant est dans le [guide de branchement](docs/connect
 <summary><b>Windows affiche « Éditeur inconnu », est-ce normal ?</b></summary>
 <br>
 
-Oui, l'installeur Windows n'est pas encore signé. Avant de le lancer, comparez son empreinte SHA-256 avec celle affichée dans votre espace client.
+L’installeur Windows actuel est distribué sans signature depuis [Mon JUNIWA](https://mon.juniwa.fr/espace-client/bridge). Comparez son empreinte SHA-256 avec celle indiquée dans votre espace client. SmartScreen peut bloquer le démarrage. Si cela arrive, choisissez « Ne pas exécuter » et [contactez l’assistance](mailto:support@juniwa.fr).
 
 </details>
 
