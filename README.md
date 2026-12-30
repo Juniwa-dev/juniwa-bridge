@@ -8,6 +8,10 @@ Connect an MCP-compatible AI assistant to your Windows PC. With Bridge Free, you
 
 **Windows download.** Get Bridge Free from [Mon JUNIWA](https://mon.juniwa.fr/espace-client/bridge) and compare the file’s SHA-256 with the value shown there. The current installer is unsigned. If Microsoft Defender SmartScreen blocks it, stop and [contact support](mailto:support@juniwa.fr).
 
+## Docker Desktop
+
+Use the [Docker Desktop setup guide](docs/docker.md) to import the Bridge Free catalog, authorize your Free account with OAuth, and test read-only access to an approved folder. [Guide en français](docs/docker.md#français).
+
 ## Présentation et aide en français
 
 <div align="center">
