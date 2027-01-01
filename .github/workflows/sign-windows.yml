@@ -1,0 +1,108 @@
+name: Signer un installateur Windows
+
+on:
+  workflow_call:
+    inputs:
+      unsigned-artifact:
+        description: Nom de l’artefact produit par la compilation du même run
+        required: true
+        type: string
+      unsigned-sha256:
+        description: Empreinte SHA-256 calculée par la compilation avant le dépôt
+        required: true
+        type: string
+
+permissions: {}
+
+jobs:
+  sign:
+    # La protection de l’environnement restreint aussi la branche de signature.
+    if: ${{ vars.JUNIWA_WINDOWS_SIGNING_ENABLED == 'true' && github.ref == 'refs/heads/main' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch') }}
+    runs-on: windows-2022
+    environment: windows-signing
+    permissions:
+      id-token: write
+
+    steps:
+      - name: Récupérer l’installateur du même run
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        with:
+          name: ${{ inputs.unsigned-artifact }}
+          path: unsigned-installer
+
+      - name: Vérifier l’installateur et son empreinte avant signature
+        id: installer
+        shell: pwsh
+        env:
+          EXPECTED_SHA256: ${{ inputs.unsigned-sha256 }}
+        run: |
+          $files = @(Get-ChildItem -LiteralPath 'unsigned-installer' -File -Recurse -Force)
+          if ($files.Count -ne 1 -or $files[0].Extension -ne '.exe') {
+            throw 'Un seul installateur .exe est attendu.'
+          }
+          $file = $files[0]
+          if ($file.Name -notmatch '^[A-Za-z0-9][A-Za-z0-9._ -]*\.exe$') {
+            throw 'Le nom de l’installateur contient des caractères non admis.'
+          }
+          $actual = (Get-FileHash -LiteralPath $file.FullName -Algorithm SHA256).Hash
+          if ($env:EXPECTED_SHA256 -notmatch '^[a-fA-F0-9]{64}$' -or
+              $actual -ne $env:EXPECTED_SHA256) {
+            throw 'L’empreinte de l’installateur diffère de celle de la compilation.'
+          }
+          if ((Get-AuthenticodeSignature -LiteralPath $file.FullName).Status -ne 'NotSigned') {
+            throw 'La compilation doit fournir un installateur non signé.'
+          }
+          $output = New-Item -ItemType Directory -Path 'signed-installer'
+          $target = Join-Path $output.FullName $file.Name
+          Copy-Item -LiteralPath $file.FullName -Destination $target
+          "path=$target" >> $env:GITHUB_OUTPUT
+          "unsigned_sha256=$actual" >> $env:GITHUB_OUTPUT
+
+      - name: Ouvrir une session Azure avec OIDC
+        uses: azure/login@dd104cccd42cbd608de2c6d3d0c5822097a29b4e # v3
+        with:
+          client-id: ${{ vars.JUNIWA_AZURE_CLIENT_ID }}
+          tenant-id: ${{ vars.JUNIWA_AZURE_TENANT_ID }}
+          subscription-id: ${{ vars.JUNIWA_AZURE_SUBSCRIPTION_ID }}
+
+      - name: Signer et horodater l’installateur
+        uses: Azure/artifact-signing-action@c7ab2a863ab5f9a846ddb8265964877ef296ee82 # v2.0.0
+        with:
+          endpoint: https://neu.codesigning.azure.net
+          signing-account-name: juniwa-signing
+          certificate-profile-name: ${{ vars.JUNIWA_AZURE_CERTIFICATE_PROFILE }}
+          files: ${{ steps.installer.outputs.path }}
+          file-digest: SHA256
+          timestamp-rfc3161: http://timestamp.acs.microsoft.com
+          timestamp-digest: SHA256
+          exclude-azure-cli-credential: 'false'
+
+      - name: Vérifier la signature Authenticode et l’horodatage
+        shell: pwsh
+        env:
+          INSTALLER_PATH: ${{ steps.installer.outputs.path }}
+          UNSIGNED_SHA256: ${{ steps.installer.outputs.unsigned_sha256 }}
+          EXPECTED_SIGNER: ${{ vars.JUNIWA_AZURE_SIGNER_SUBJECT }}
+        run: |
+          $signature = Get-AuthenticodeSignature -LiteralPath $env:INSTALLER_PATH
+          if ($signature.Status -ne 'Valid' -or !$signature.TimeStamperCertificate) {
+            throw "Signature Authenticode ou horodatage invalide. État $($signature.Status)."
+          }
+          if (!$env:EXPECTED_SIGNER -or $signature.SignerCertificate.Subject -ne $env:EXPECTED_SIGNER) {
+            throw 'Le sujet du certificat ne correspond pas au profil attendu.'
+          }
+          [ordered]@{
+            file = Split-Path -Leaf $env:INSTALLER_PATH
+            unsignedSha256 = $env:UNSIGNED_SHA256
+            signedSha256 = (Get-FileHash -LiteralPath $env:INSTALLER_PATH -Algorithm SHA256).Hash
+            signer = $signature.SignerCertificate.Subject
+            timestampSigner = $signature.TimeStamperCertificate.Subject
+          } | ConvertTo-Json | Set-Content -LiteralPath 'signed-installer/signature.json'
+
+      - name: Conserver l’installateur signé comme artefact Actions
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: windows-installer-signed
+          path: signed-installer/
+          if-no-files-found: error
+          retention-days: 7
